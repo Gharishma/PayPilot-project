@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPilot - Freelancer Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">PayPilot<span>.</span></h2>
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+            <a href="#" class="nav-link" data-page="invoices">▤ Invoices</a>
+            <a href="#" class="nav-link" data-page="clients">♙ Clients</a>
+            <a href="#" class="nav-link" data-page="earnings">₹ Earnings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Freelancer Workspace</p>
+            <small>Manage your business smarter.</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <header class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your business overview.</p>
+                </div>
+                <button class="primary-btn" id="dashboardCreateBtn">
+                    + Create Invoice
+                </button>
+            </header>
+
+            <div class="summary-cards">
+
+                <div class="card">
+                    <p>Total Earnings</p>
+                    <h2 id="totalEarnings">₹0</h2>
+                    <span class="card-note">Successfully paid</span>
+                </div>
+
+                <div class="card">
+                    <p>Pending Payments</p>
+                    <h2 id="pendingPayments">₹0</h2>
+                    <span class="card-note">Awaiting payment</span>
+                </div>
+
+                <div class="card">
+                    <p>Total Invoices</p>
+                    <h2 id="totalInvoices">0</h2>
+                    <span class="card-note">Invoices created</span>
+                </div>
+
+                <div class="card">
+                    <p>Total Clients</p>
+                    <h2 id="totalClients">0</h2>
+                    <span class="card-note">Registered clients</span>
+                </div>
+
+            </div>
+
+            <div class="content-box">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Invoices</h2>
+                        <p>Your latest invoice activity</p>
+                    </div>
+                    <button class="secondary-btn" data-goto="invoices">View All</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Invoice ID</th>
+                                <th>Client</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardInvoiceTable">
+                            <tr>
+                                <td colspan="5" class="empty-message">No invoices yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- INVOICES PAGE -->
+        <section class="page" id="invoices">
+
+            <header class="page-header">
+                <div>
+                    <h1>Invoice Management</h1>
+                    <p>Create and manage all your invoices.</p>
+                </div>
+                <button class="primary-btn" id="createInvoiceBtn">
+                    + Create Invoice
+                </button>
+            </header>
+
+            <div class="content-box">
+
+                <div class="section-heading">
+                    <h2>All Invoices</h2>
+                    <input type="text" id="invoiceSearch"
+                           placeholder="Search invoices...">
+                </div>
+
+                <div class="filter-row">
+                    <label for="invoiceFilter">Filter by status:</label>
+                    <select id="invoiceFilter">
+                        <option value="all">All Invoices</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Invoice ID</th>
+                                <th>Client</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceTable">
+                            <tr>
+                                <td colspan="6" class="empty-message">No invoices yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- CREATE / EDIT INVOICE FORM -->
+            <div class="content-box form-box" id="invoiceFormBox">
+                <h2 id="invoiceFormTitle">Create New Invoice</h2>
+
+                <form id="invoiceForm">
+
+                    <input type="hidden" id="editInvoiceId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="invoiceClient">Client Name</label>
+                            <select id="invoiceClient" required>
+                                <option value="">Select Client</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="invoiceDate">Invoice Date</label>
+                            <input type="date" id="invoiceDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="invoiceDescription">Description</label>
+                            <input type="text" id="invoiceDescription"
+                                   placeholder="Enter work description" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="invoiceAmount">Amount (₹)</label>
+                            <input type="number" id="invoiceAmount"
+                                   min="1" placeholder="Enter amount" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="invoiceStatus">Payment Status</label>
+                            <select id="invoiceStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-btn">Save Invoice</button>
+                        <button type="reset" class="secondary-btn" id="cancelInvoiceBtn">Cancel</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </section>
+
+        <!-- CLIENTS PAGE -->
+        <section class="page" id="clients">
+
+            <header class="page-header">
+                <div>
+                    <h1>Client Management</h1>
+                    <p>Manage your freelance clients in one place.</p>
+                </div>
+            </header>
+
+            <div class="content-box form-box">
+                <h2>Add New Client</h2>
+
+                <form id="clientForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="clientName">Client Name</label>
+                            <input type="text" id="clientName"
+                                   placeholder="Enter client name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientEmail">Email Address</label>
+                            <input type="email" id="clientEmail"
+                                   placeholder="Enter email address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientPhone">Phone Number</label>
+                            <input type="tel" id="clientPhone"
+                                   placeholder="Enter phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientCompany">Company Name</label>
+                            <input type="text" id="clientCompany"
+                                   placeholder="Enter company name">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">Add Client</button>
+
+                </form>
+            </div>
+
+            <div class="content-box">
+                <div class="section-heading">
+                    <h2>All Clients</h2>
+                    <input type="text" id="clientSearch"
+                           placeholder="Search clients...">
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Client Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Company</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientTable">
+                            <tr>
+                                <td colspan="5" class="empty-message">No clients added yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- EARNINGS PAGE -->
+        <section class="page" id="earnings">
+
+            <header class="page-header">
+                <div>
+                    <h1>Earnings Overview</h1>
+                    <p>Track your income and pending payments.</p>
+                </div>
+            </header>
+
+            <div class="summary-cards">
+
+                <div class="card">
+                    <p>Total Earnings</p>
+                    <h2 id="earningsTotal">₹0</h2>
+                    <span class="card-note">Paid invoices</span>
+                </div>
+
+                <div class="card">
+                    <p>Pending Earnings</p>
+                    <h2 id="earningsPending">₹0</h2>
+                    <span class="card-note">Unpaid invoices</span>
+                </div>
+
+                <div class="card">
+                    <p>Total Revenue</p>
+                    <h2 id="earningsRevenue">₹0</h2>
+                    <span class="card-note">Paid + Pending</span>
+                </div>
+
+            </div>
+
+            <div class="content-box">
+                <div class="section-heading">
+                    <h2>Payment Records</h2>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Invoice ID</th>
+                                <th>Client</th>
+                                <th>Amount</th>
+                                <th>Payment Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="earningsTable">
+                            <tr>
+                                <td colspan="4" class="empty-message">No payment records available.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PayPilot. Freelancer Invoice and Earnings Management System.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
